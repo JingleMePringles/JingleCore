@@ -100,6 +100,13 @@ void XBuddyExtension::step() {
             can_auto_cool_ = (cooling_fans_target_pwm_ == pwm_auto);
             break;
 
+        case ChamberFiltrationBackend::xbe_filter_with_intake:
+            // The cooling fan does cooling and the filtration fan stays as-is
+            cooling_fans_actual_pwm_ = std::max(chamber_cooling.compute_pwm_step(*temp, target_temp, cooling_fans_target_pwm_, max_auto_pwm), filtration_pwm);
+            filtration_fan_actual_pwm_ = filtration_pwm;
+            can_auto_cool_ = (cooling_fans_target_pwm_ == pwm_auto);
+            break;
+
         default:
             cooling_fans_actual_pwm_ = chamber_cooling.compute_pwm_step(*temp, target_temp, cooling_fans_target_pwm_, max_auto_pwm);
             filtration_fan_actual_pwm_ = filtration_fan_target_pwm_.value_or(FanPWM { 0 });
@@ -245,10 +252,15 @@ bool XBuddyExtension::using_filtration_fan_instead_of_cooling_fans() const {
 
     case ChamberFiltrationBackend::none:
     case ChamberFiltrationBackend::xbe_filter_on_cooling_fans:
+    case ChamberFiltrationBackend::xbe_filter_with_intake:
         return false;
     }
 
     return false;
+}
+
+bool XBuddyExtension::using_filtration_fan_with_cooling_fans_as_intake() const {
+    return chamber_filtration().backend() == ChamberFiltrationBackend::xbe_filter_with_intake;
 }
 
 PWM255 XBuddyExtension::max_cooling_pwm() const {

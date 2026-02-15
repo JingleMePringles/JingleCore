@@ -39,7 +39,11 @@ TestResult get_test_result(Action action, [[maybe_unused]] Tool tool) {
         case Chamber::Backend::xbuddy_extension: {
             const auto chamber_results = config_store().xbe_fan_test_results.get();
             static_assert(HAS_CHAMBER_FILTRATION_API());
-            if (buddy::xbuddy_extension().using_filtration_fan_instead_of_cooling_fans()) {
+            if (buddy::xbuddy_extension().using_filtration_fan_with_cooling_fans_as_intake()) {
+                res = evaluate_results(res, chamber_results.fans[0]);
+                res = evaluate_results(res, chamber_results.fans[1]);
+                res = evaluate_results(res, chamber_results.fans[2]);
+            } else if (buddy::xbuddy_extension().using_filtration_fan_instead_of_cooling_fans()) {
                 res = evaluate_results(res, chamber_results.fans[2]);
             } else {
                 res = evaluate_results(res, chamber_results.fans[0]);

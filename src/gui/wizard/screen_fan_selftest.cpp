@@ -63,6 +63,7 @@ static constexpr const char *en_text_info_switched = N_("Based on the test it lo
 static constexpr const char *en_text_enclosure_fan = N_("Enclosure fan");
 static constexpr const char *en_text_cooling_fans = N_("Cooling fans");
 static constexpr const char *en_text_filtration_fan = N_("Filtration fan");
+static constexpr const char *en_text_filtration_and_intake_fans = N_("Filtration and intake fans");
 
 #endif
 
@@ -149,7 +150,11 @@ namespace frame {
     #if HAS_XBUDDY_EXTENSION()
             case Chamber::Backend::xbuddy_extension:
                 static_assert(HAS_CHAMBER_FILTRATION_API());
-                if (xbuddy_extension().using_filtration_fan_instead_of_cooling_fans()) {
+                if (xbuddy_extension().using_filtration_fan_with_cooling_fans_as_intake()) {
+                    process_fan_result(config_store().xbe_fan_test_results.get().fans[0], enclosure_icons, 0 /* icon_index */);
+                    process_fan_result(config_store().xbe_fan_test_results.get().fans[1], enclosure_icons, 1);
+                    process_fan_result(config_store().xbe_fan_test_results.get().fans[2], enclosure_icons, 2); 
+                } else if (xbuddy_extension().using_filtration_fan_instead_of_cooling_fans()) {
                     process_fan_result(config_store().xbe_fan_test_results.get().fans[2], enclosure_icons, 0 /* icon_index */);
                 } else {
                     process_fan_result(config_store().xbe_fan_test_results.get().fans[0], enclosure_icons, 0 /* icon_index */);
@@ -237,7 +242,10 @@ namespace frame {
     #if HAS_XBUDDY_EXTENSION()
             case Chamber::Backend::xbuddy_extension:
                 static_assert(HAS_CHAMBER_FILTRATION_API());
-                if (xbuddy_extension().using_filtration_fan_instead_of_cooling_fans()) {
+                if (xbuddy_extension().using_filtration_fan_with_cooling_fans_as_intake()) {
+                    enclosure_fan_count = 3;
+                    enclosure_label.SetText(_(en_text_filtration_and_intake_fans));
+                } else if (xbuddy_extension().using_filtration_fan_instead_of_cooling_fans()) {
                     enclosure_fan_count = 1;
                     enclosure_label.SetText(_(en_text_filtration_fan));
                 } else {

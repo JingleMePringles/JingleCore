@@ -51,7 +51,10 @@ const char *ChamberFiltration::backend_name(Backend backend) {
         return N_("Adv. filtration");
 
     case Backend::xbe_filter_on_cooling_fans:
-        return N_("DIY");
+        return N_("DIY on cooling fans");
+
+    case Backend::xbe_filter_with_intake:
+        return N_("DIY w/ cooling fans as intake");
 #endif
     }
 
@@ -76,6 +79,7 @@ size_t ChamberFiltration::get_available_backends(BackendArray &target) {
     if (xbuddy_extension().status() != XBuddyExtension::Status::disabled) {
         append.operator()<Backend::xbe_official_filter>();
         append.operator()<Backend::xbe_filter_on_cooling_fans>();
+        append.operator()<Backend::xbe_filter_with_intake>();
     }
 #endif
 
@@ -169,6 +173,7 @@ uint32_t ChamberFiltration::filter_lifetime_s() const {
         return 600 * 3600;
 
     case Backend::xbe_filter_on_cooling_fans:
+    case Backend::xbe_filter_with_intake:
         // DIY solution, unknown rated life. Let's say that it's the same as the official filter
         return 600 * 3600;
 #endif

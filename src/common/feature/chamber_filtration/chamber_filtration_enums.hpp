@@ -19,6 +19,9 @@ enum class ChamberFiltrationBackend : uint8_t {
 
     /// XBE Cooling fans are doing both cooling and filtration
     xbe_filter_on_cooling_fans = 3,
+
+    /// XBE Custom filter with cooling fans as intake
+    xbe_filter_with_intake = 4
 #endif
 };
 

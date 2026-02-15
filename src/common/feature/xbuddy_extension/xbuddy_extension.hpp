@@ -66,8 +66,13 @@ public: // Fans
 
     FanState get_fan12_state() const;
 
-    /// \returns whether the fan 3 is connected/used and thus whether we should consider it in sensor info, selftest results and such
+    /// \returns whether official advanced filtration is selected
+    /// and thus whether only fan 3 should be considered in sensor info, selftest results, and such
     bool using_filtration_fan_instead_of_cooling_fans() const;
+
+    /// \returns wehther custom filtration with cooling fans as intake is selected
+    /// and thus consider all 3 fans in sensor info, selftest results, and such
+    bool using_filtration_fan_with_cooling_fans_as_intake() const;
 
     /// \returns maximum PWM that is used for cooling in non-emergency situations
     PWM255 max_cooling_pwm() const;

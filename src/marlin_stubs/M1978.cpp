@@ -435,7 +435,11 @@ void M1978() {
     #if XBUDDY_EXTENSION_VARIANT_STANDARD()
         static_assert(HAS_CHAMBER_FILTRATION_API());
     case Chamber::Backend::xbuddy_extension:
-        if (xbuddy_extension().using_filtration_fan_instead_of_cooling_fans()) {
+        if (xbuddy_extension().using_filtration_fan_with_cooling_fans_as_intake()) {
+            fan_container[container_index++] = &xbe_fans[0];
+            fan_container[container_index++] = &xbe_fans[1];
+            fan_container[container_index++] = &xbe_fans[2];
+        } else if (xbuddy_extension().using_filtration_fan_instead_of_cooling_fans()) {
             fan_container[container_index++] = &xbe_fans[2];
         } else {
             fan_container[container_index++] = &xbe_fans[0];
